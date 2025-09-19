@@ -1,8 +1,25 @@
 // Exportação de tipos para Assinaturas
-export type AssinaturaStatus = 'active' | 'canceled' | 'expired' | 'past_due' | 'pending';
+export type AssinaturaStatus =
+  | "active"
+  | "canceled"
+  | "expired"
+  | "past_due"
+  | "pending";
 
 // Tipo para provedores de autenticação OAuth
-export type Provider = 'google' | 'facebook' | 'apple' | 'github' | 'gitlab' | 'bitbucket' | 'twitter' | 'discord' | 'twitch' | 'microsoft' | 'slack' | 'spotify';
+export type Provider =
+  | "google"
+  | "facebook"
+  | "apple"
+  | "github"
+  | "gitlab"
+  | "bitbucket"
+  | "twitter"
+  | "discord"
+  | "twitch"
+  | "microsoft"
+  | "slack"
+  | "spotify";
 
 export interface Assinatura {
   id: string;
@@ -12,7 +29,7 @@ export interface Assinatura {
   asaas_customer_id: string;
   valor: number;
   status: AssinaturaStatus;
-  periodo_cobranca: 'mensal' | 'anual';
+  periodo_cobranca: "mensal" | "anual";
   proximo_vencimento: string;
   ultimo_pagamento?: string;
   data_inicio: string;
@@ -22,7 +39,13 @@ export interface Assinatura {
 }
 
 // Exportação de tipos para Pagamentos
-export type PagamentoStatus = 'created' | 'pending' | 'paid' | 'overdue' | 'refunded' | 'canceled';
+export type PagamentoStatus =
+  | "created"
+  | "pending"
+  | "paid"
+  | "overdue"
+  | "refunded"
+  | "canceled";
 
 export interface Pagamento {
   id: string;
@@ -31,7 +54,7 @@ export interface Pagamento {
   asaas_id: string;
   valor: number;
   status: PagamentoStatus;
-  metodo_pagamento: 'card' | 'pix' | 'boleto' | 'transfer';
+  metodo_pagamento: "card" | "pix" | "boleto" | "transfer";
   data_pagamento?: string | null;
   data_vencimento: string;
   descricao: string;
@@ -51,8 +74,8 @@ export interface Plano {
   ativo: boolean;
   ordem: number;
   destaque: boolean;
-  tipo_usuario?: 'proprietario' | 'corretor' | 'admin';
-  periodo?: 'mensal' | 'anual';
+  tipo_usuario?: "proprietario" | "corretor" | "admin";
+  periodo?: "mensal" | "anual";
   preco?: number;
   limite_imoveis?: number;
   preco_personalizado?: boolean;
@@ -66,12 +89,12 @@ export interface Usuario {
   email: string;
   primeiro_nome: string;
   ultimo_nome: string;
-  tipo_usuario: 'proprietario' | 'corretor' | 'admin';
+  tipo_usuario: "proprietario" | "corretor" | "admin";
   telefone?: string;
   cpf_cnpj?: string;
   data_nascimento?: string;
   foto_perfil?: string;
-  status?: 'ativo' | 'inativo' | 'pendente' | 'bloqueado';
+  status?: "ativo" | "inativo" | "pendente" | "bloqueado";
   data_registro?: string;
   endereco?: {
     cep?: string;
@@ -92,8 +115,8 @@ export interface Imovel {
   user_id: string;
   titulo: string;
   descricao: string;
-  tipo: 'apartamento' | 'casa' | 'terreno' | 'comercial' | 'rural' | 'outro';
-  finalidade: 'permuta' | 'venda' | 'ambos';
+  tipo: "apartamento" | "casa" | "terreno" | "comercial" | "rural" | "outro";
+  finalidade: "permuta" | "venda" | "ambos";
   preco: number;
   area: number;
   quartos?: number;
@@ -112,7 +135,7 @@ export interface Imovel {
   };
   caracteristicas: string[];
   fotos: string[];
-  status: 'ativo' | 'inativo' | 'vendido' | 'permutado';
+  status: "ativo" | "inativo" | "vendido" | "permutado";
   destaque: boolean;
   interesses_permuta: string[];
   visualizacoes: number;
@@ -128,7 +151,7 @@ export interface Proposta {
   user_origem_id: string;
   user_destino_id: string;
   mensagem: string;
-  status: 'pendente' | 'aceita' | 'recusada' | 'cancelada' | 'concluida';
+  status: "pendente" | "aceita" | "recusada" | "cancelada" | "concluida";
   valor_adicional?: number;
   criado_em: string;
   atualizado_em: string;
@@ -156,10 +179,10 @@ export interface Favorito {
 export interface Notificacao {
   id: string;
   user_id: string;
-  tipo: 'proposta' | 'mensagem' | 'sistema' | 'pagamento';
+  tipo: "proposta" | "mensagem" | "sistema" | "pagamento";
   titulo: string;
   conteudo: string;
   link?: string;
   lida: boolean;
   criado_em: string;
-} 
+}

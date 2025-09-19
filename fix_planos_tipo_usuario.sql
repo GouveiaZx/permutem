@@ -1,8 +1,79 @@
--- Diagnosticar o problema
-SELECT id, nome, tipo_usuario, periodo FROM planos;
+-- -- Diagnosticar o problema
+-- SELECT id, nome, tipo_usuario, periodo FROM planos;
 
--- Criar uma tabela temporária com a estrutura correta
-CREATE TABLE planos_temp (
+-- -- Criar uma tabela temporária com a estrutura correta
+-- CREATE TABLE planos_temp (
+--   id TEXT PRIMARY KEY,
+--   nome TEXT NOT NULL,
+--   descricao TEXT NOT NULL,
+--   valor_mensal NUMERIC(10,2) NOT NULL,
+--   valor_anual NUMERIC(10,2) NOT NULL,
+--   max_anuncios INTEGER NOT NULL,
+--   recursos TEXT[] NOT NULL,
+--   ativo BOOLEAN NOT NULL DEFAULT TRUE,
+--   ordem INTEGER NOT NULL,
+--   destaque BOOLEAN NOT NULL DEFAULT FALSE,
+--   tipo_usuario TEXT NOT NULL,  -- STRING em vez de ARRAY
+--   periodo TEXT NOT NULL,
+--   preco NUMERIC(10,2) NOT NULL,
+--   limite_imoveis INTEGER,
+--   preco_personalizado BOOLEAN DEFAULT FALSE,
+--   criado_em TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
+--   atualizado_em TIMESTAMP WITH TIME ZONE DEFAULT NOW()
+-- );
+
+-- -- Remover todos os planos existentes
+-- TRUNCATE TABLE planos;
+
+-- -- Alterar a estrutura da tabela planos para ter tipo_usuario como TEXT em vez de TEXT[]
+-- ALTER TABLE planos DROP COLUMN tipo_usuario;
+-- ALTER TABLE planos ADD COLUMN tipo_usuario TEXT NOT NULL;
+
+-- -- Inserir planos para proprietários com tipo_usuario como string
+-- INSERT INTO planos (id, nome, descricao, valor_mensal, valor_anual, max_anuncios, recursos, ativo, ordem, destaque, tipo_usuario, periodo, preco, limite_imoveis)
+-- VALUES
+--   ('basic-prop', 'Básico', 'Plano básico para proprietários de imóveis', 29.90, 299.00, 1,
+--    ARRAY['1 imóvel', 'Visibilidade básica', 'Suporte por email'],
+--    TRUE, 1, FALSE, 'proprietario', 'mensal', 29.90, 1),
+   
+--   ('standard-prop', 'Standard', 'Plano padrão para proprietários de imóveis', 49.90, 499.00, 3,
+--    ARRAY['3 imóveis', 'Destaque na busca', 'Suporte prioritário', 'Estatísticas de visualização'],
+--    TRUE, 2, TRUE, 'proprietario', 'mensal', 49.90, 3),
+   
+--   ('premium-prop', 'Premium', 'Plano premium para proprietários de imóveis', 79.90, 799.00, 10,
+--    ARRAY['10 imóveis', 'Destaque máximo', 'Suporte VIP', 'Estatísticas avançadas', 'Propostas ilimitadas'],
+--    TRUE, 3, FALSE, 'proprietario', 'mensal', 79.90, 10);
+
+-- -- Inserir planos para corretores com tipo_usuario como string
+-- INSERT INTO planos (id, nome, descricao, valor_mensal, valor_anual, max_anuncios, recursos, ativo, ordem, destaque, tipo_usuario, periodo, preco, limite_imoveis)
+-- VALUES
+--   ('basic-corretor', 'Corretor Iniciante', 'Plano para corretores iniciantes', 59.90, 599.00, 5,
+--    ARRAY['5 imóveis', 'Painel de clientes', 'Suporte por email'],
+--    TRUE, 1, FALSE, 'corretor', 'mensal', 59.90, 5),
+   
+--   ('standard-corretor', 'Corretor Profissional', 'Plano ideal para corretores', 99.90, 999.00, 15,
+--    ARRAY['15 imóveis', 'Destaque na busca', 'Painel de clientes avançado', 'Suporte prioritário'],
+--    TRUE, 2, TRUE, 'corretor', 'mensal', 99.90, 15),
+   
+--   ('premium-corretor', 'Corretor Elite', 'Plano premium para corretores', 149.90, 1499.00, 30,
+--    ARRAY['30 imóveis', 'Destaque máximo', 'CRM completo', 'Suporte VIP', 'Estatísticas avançadas', 'Exportação de dados'],
+--    TRUE, 3, FALSE, 'corretor', 'mensal', 149.90, 30);
+
+-- -- Inserir plano para administradores com tipo_usuario como string
+-- INSERT INTO planos (id, nome, descricao, valor_mensal, valor_anual, max_anuncios, recursos, ativo, ordem, destaque, tipo_usuario, periodo, preco, limite_imoveis)
+-- VALUES
+--   ('admin', 'Administrador', 'Plano para administradores do sistema', 0.00, 0.00, 999999,
+--    ARRAY['Acesso completo', 'Recursos administrativos', 'Controle total do sistema'],
+--    TRUE, 1, FALSE, 'admin', 'mensal', 0.00, 999999); 
+
+
+
+-- ===========================
+-- TABELA PLANOS - CRIAÇÃO E MIGRAÇÃO COMPLETA
+-- ===========================
+
+-- 1️⃣ Criar tabela planos se não existir
+CREATE TABLE IF NOT EXISTS planos (
   id TEXT PRIMARY KEY,
   nome TEXT NOT NULL,
   descricao TEXT NOT NULL,
@@ -13,55 +84,87 @@ CREATE TABLE planos_temp (
   ativo BOOLEAN NOT NULL DEFAULT TRUE,
   ordem INTEGER NOT NULL,
   destaque BOOLEAN NOT NULL DEFAULT FALSE,
-  tipo_usuario TEXT NOT NULL,  -- STRING em vez de ARRAY
-  periodo TEXT NOT NULL,
-  preco NUMERIC(10,2) NOT NULL,
-  limite_imoveis INTEGER,
-  preco_personalizado BOOLEAN DEFAULT FALSE,
+  tipo_usuario TEXT NOT NULL,
   criado_em TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
   atualizado_em TIMESTAMP WITH TIME ZONE DEFAULT NOW()
 );
 
--- Remover todos os planos existentes
-TRUNCATE TABLE planos;
+-- 2️⃣ Adicionar colunas novas se não existirem
+DO $$
+BEGIN
+    IF NOT EXISTS (SELECT 1 FROM information_schema.columns 
+                   WHERE table_name='planos' AND column_name='periodo') THEN
+        ALTER TABLE planos ADD COLUMN periodo TEXT NOT NULL DEFAULT 'mensal';
+    END IF;
 
--- Alterar a estrutura da tabela planos para ter tipo_usuario como TEXT em vez de TEXT[]
-ALTER TABLE planos DROP COLUMN tipo_usuario;
-ALTER TABLE planos ADD COLUMN tipo_usuario TEXT NOT NULL;
+    IF NOT EXISTS (SELECT 1 FROM information_schema.columns 
+                   WHERE table_name='planos' AND column_name='preco') THEN
+        ALTER TABLE planos ADD COLUMN preco NUMERIC(10,2) DEFAULT 0.00;
+    END IF;
 
--- Inserir planos para proprietários com tipo_usuario como string
-INSERT INTO planos (id, nome, descricao, valor_mensal, valor_anual, max_anuncios, recursos, ativo, ordem, destaque, tipo_usuario, periodo, preco, limite_imoveis)
+    IF NOT EXISTS (SELECT 1 FROM information_schema.columns 
+                   WHERE table_name='planos' AND column_name='limite_imoveis') THEN
+        ALTER TABLE planos ADD COLUMN limite_imoveis INTEGER;
+    END IF;
+
+    IF NOT EXISTS (SELECT 1 FROM information_schema.columns 
+                   WHERE table_name='planos' AND column_name='preco_personalizado') THEN
+        ALTER TABLE planos ADD COLUMN preco_personalizado BOOLEAN DEFAULT FALSE;
+    END IF;
+
+    -- Garantir que tipo_usuario seja TEXT (não array)
+    IF EXISTS (SELECT 1 FROM information_schema.columns 
+               WHERE table_name='planos' AND data_type='ARRAY') THEN
+        ALTER TABLE planos
+        ALTER COLUMN tipo_usuario TYPE TEXT USING tipo_usuario[1];
+    END IF;
+
+END$$;
+
+-- ===========================
+-- 3️⃣ Inserir PLANOS (sem duplicidade)
+-- ===========================
+
+-- Planos para proprietários
+INSERT INTO planos (
+  id, nome, descricao, valor_mensal, valor_anual, max_anuncios, recursos, ativo, ordem, destaque, tipo_usuario, periodo, preco, limite_imoveis
+)
 VALUES
   ('basic-prop', 'Básico', 'Plano básico para proprietários de imóveis', 29.90, 299.00, 1,
-   ARRAY['1 imóvel', 'Visibilidade básica', 'Suporte por email'],
-   TRUE, 1, FALSE, 'proprietario', 'mensal', 29.90, 1),
+   ARRAY['1 imóvel', 'Visibilidade básica', 'Suporte por email'], TRUE, 1, FALSE, 'proprietario', 'mensal', 29.90, 1),
    
   ('standard-prop', 'Standard', 'Plano padrão para proprietários de imóveis', 49.90, 499.00, 3,
-   ARRAY['3 imóveis', 'Destaque na busca', 'Suporte prioritário', 'Estatísticas de visualização'],
-   TRUE, 2, TRUE, 'proprietario', 'mensal', 49.90, 3),
+   ARRAY['3 imóveis', 'Destaque na busca', 'Suporte prioritário', 'Estatísticas de visualização'], TRUE, 2, TRUE, 'proprietario', 'mensal', 49.90, 3),
    
   ('premium-prop', 'Premium', 'Plano premium para proprietários de imóveis', 79.90, 799.00, 10,
-   ARRAY['10 imóveis', 'Destaque máximo', 'Suporte VIP', 'Estatísticas avançadas', 'Propostas ilimitadas'],
-   TRUE, 3, FALSE, 'proprietario', 'mensal', 79.90, 10);
+   ARRAY['10 imóveis', 'Destaque máximo', 'Suporte VIP', 'Estatísticas avançadas', 'Propostas ilimitadas'], TRUE, 3, FALSE, 'proprietario', 'mensal', 79.90, 10)
+ON CONFLICT (id) DO NOTHING;
 
--- Inserir planos para corretores com tipo_usuario como string
-INSERT INTO planos (id, nome, descricao, valor_mensal, valor_anual, max_anuncios, recursos, ativo, ordem, destaque, tipo_usuario, periodo, preco, limite_imoveis)
+-- Planos para corretores
+INSERT INTO planos (
+  id, nome, descricao, valor_mensal, valor_anual, max_anuncios, recursos, ativo, ordem, destaque, tipo_usuario, periodo, preco, limite_imoveis
+)
 VALUES
   ('basic-corretor', 'Corretor Iniciante', 'Plano para corretores iniciantes', 59.90, 599.00, 5,
-   ARRAY['5 imóveis', 'Painel de clientes', 'Suporte por email'],
-   TRUE, 1, FALSE, 'corretor', 'mensal', 59.90, 5),
+   ARRAY['5 imóveis', 'Painel de clientes', 'Suporte por email'], TRUE, 1, FALSE, 'corretor', 'mensal', 59.90, 5),
    
   ('standard-corretor', 'Corretor Profissional', 'Plano ideal para corretores', 99.90, 999.00, 15,
-   ARRAY['15 imóveis', 'Destaque na busca', 'Painel de clientes avançado', 'Suporte prioritário'],
-   TRUE, 2, TRUE, 'corretor', 'mensal', 99.90, 15),
+   ARRAY['15 imóveis', 'Destaque na busca', 'Painel de clientes avançado', 'Suporte prioritário'], TRUE, 2, TRUE, 'corretor', 'mensal', 99.90, 15),
    
   ('premium-corretor', 'Corretor Elite', 'Plano premium para corretores', 149.90, 1499.00, 30,
-   ARRAY['30 imóveis', 'Destaque máximo', 'CRM completo', 'Suporte VIP', 'Estatísticas avançadas', 'Exportação de dados'],
-   TRUE, 3, FALSE, 'corretor', 'mensal', 149.90, 30);
+   ARRAY['30 imóveis', 'Destaque máximo', 'CRM completo', 'Suporte VIP', 'Estatísticas avançadas', 'Exportação de dados'], TRUE, 3, FALSE, 'corretor', 'mensal', 149.90, 30)
+ON CONFLICT (id) DO NOTHING;
 
--- Inserir plano para administradores com tipo_usuario como string
-INSERT INTO planos (id, nome, descricao, valor_mensal, valor_anual, max_anuncios, recursos, ativo, ordem, destaque, tipo_usuario, periodo, preco, limite_imoveis)
+-- Plano para administradores
+INSERT INTO planos (
+  id, nome, descricao, valor_mensal, valor_anual, max_anuncios, recursos, ativo, ordem, destaque, tipo_usuario, periodo, preco, limite_imoveis
+)
 VALUES
   ('admin', 'Administrador', 'Plano para administradores do sistema', 0.00, 0.00, 999999,
-   ARRAY['Acesso completo', 'Recursos administrativos', 'Controle total do sistema'],
-   TRUE, 1, FALSE, 'admin', 'mensal', 0.00, 999999); 
+   ARRAY['Acesso completo', 'Recursos administrativos', 'Controle total do sistema'], TRUE, 1, FALSE, 'admin', 'mensal', 0.00, 999999)
+ON CONFLICT (id) DO NOTHING;
+
+-- ===========================
+-- 4️⃣ Consultar todos os planos para verificar
+-- ===========================
+SELECT id, nome, tipo_usuario, periodo, preco FROM planos;

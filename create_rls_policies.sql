@@ -1,18 +1,42 @@
--- Habilita Row Level Security para a tabela usuarios
+-- -- Habilita Row Level Security para a tabela usuarios
+-- ALTER TABLE usuarios ENABLE ROW LEVEL SECURITY;
+
+-- -- Política para permitir inserção de perfis durante o registro
+-- CREATE POLICY "Permitir inserção de perfis durante o registro" ON "usuarios"
+-- FOR INSERT WITH CHECK (auth.uid() = id);
+
+-- -- Política para permitir a leitura dos próprios dados
+-- CREATE POLICY "Usuários podem ver seus próprios dados" ON "usuarios"
+-- FOR SELECT USING (auth.uid() = id);
+
+-- -- Política para permitir atualização dos próprios dados
+-- CREATE POLICY "Usuários podem atualizar seus próprios dados" ON "usuarios"
+-- FOR UPDATE USING (auth.uid() = id);
+
+-- -- Opcional: política para administradores (se necessário)
+-- -- CREATE POLICY "Administradores podem fazer tudo" ON "usuarios"
+-- -- USING (auth.jwt() ? auth.jwt()->>'role' = 'admin' : false); 
+
+
+-- Habilita Row Level Security
 ALTER TABLE usuarios ENABLE ROW LEVEL SECURITY;
 
--- Política para permitir inserção de perfis durante o registro
+-- Permitir inserção de perfis durante o registro
 CREATE POLICY "Permitir inserção de perfis durante o registro" ON "usuarios"
-FOR INSERT WITH CHECK (auth.uid() = id);
+FOR INSERT TO public
+WITH CHECK (true);
 
--- Política para permitir a leitura dos próprios dados
+-- Permitir leitura dos próprios dados
 CREATE POLICY "Usuários podem ver seus próprios dados" ON "usuarios"
-FOR SELECT USING (auth.uid() = id);
+FOR SELECT TO authenticated
+USING (auth.uid() = id);
 
--- Política para permitir atualização dos próprios dados
+-- Permitir atualização dos próprios dados
 CREATE POLICY "Usuários podem atualizar seus próprios dados" ON "usuarios"
-FOR UPDATE USING (auth.uid() = id);
+FOR UPDATE TO authenticated
+USING (auth.uid() = id);
 
--- Opcional: política para administradores (se necessário)
+-- Opcional: administradores podem fazer tudo
 -- CREATE POLICY "Administradores podem fazer tudo" ON "usuarios"
--- USING (auth.jwt() ? auth.jwt()->>'role' = 'admin' : false); 
+-- FOR ALL TO authenticated
+-- USING (auth.jwt() ->> 'role' = 'admin');

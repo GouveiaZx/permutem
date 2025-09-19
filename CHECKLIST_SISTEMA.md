@@ -8,6 +8,7 @@
 ## 🔐 SISTEMA DE AUTENTICAÇÃO
 
 ### ✅ **CONCLUÍDO**
+
 - [x] Registro de usuários (Supabase Auth)
 - [x] Login/Logout com email e senha
 - [x] Validação de email automática
@@ -20,7 +21,8 @@
 - [x] Callback de autenticação
 
 ### ❌ **PENDENTE**
-- [ ] Login social (Google, Facebook)
+
+- [x] Login social (Google, Facebook)
 - [ ] Autenticação de dois fatores (2FA)
 - [ ] Login com telefone/SMS
 
@@ -29,7 +31,9 @@
 ## 🏠 SISTEMA DE ANÚNCIOS/IMÓVEIS
 
 ### ✅ **CONCLUÍDO**
+
 - [x] **Criação de anúncios** (`/anuncios/criar`)
+
   - [x] Formulário multi-step (3 etapas)
   - [x] Upload de múltiplas imagens
   - [x] Validação de dados
@@ -40,6 +44,7 @@
   - [x] Preview das imagens
 
 - [x] **Listagem de anúncios** (`/anuncios`)
+
   - [x] Visualização dos próprios anúncios
   - [x] Filtros por status (ativo/inativo/todos)
   - [x] Contadores de visualizações e propostas
@@ -47,12 +52,14 @@
   - [x] Cards responsivos com informações
 
 - [x] **Edição de anúncios** (`/anuncios/editar/[id]`)
+
   - [x] Carregamento de dados existentes
   - [x] Edição de todas as informações
   - [x] Atualização de imagens
   - [x] Salvamento das alterações
 
 - [x] **Detalhes do anúncio** (`/anuncios/detalhes/[id]`)
+
   - [x] Página de visualização completa
   - [x] Galeria de imagens com carousel
   - [x] Informações detalhadas
@@ -68,7 +75,9 @@
   - [x] Destaque de anúncios
 
 ### ❌ **PENDENTE**
+
 - [ ] **Integração completa com Supabase**
+
   - [ ] Migrar do localStorage para banco real
   - [ ] Implementar APIs de CRUD
   - [ ] Upload real de imagens para Supabase Storage
@@ -87,6 +96,7 @@
 ## 🔄 SISTEMA DE PERMUTAS
 
 ### ✅ **CONCLUÍDO**
+
 - [x] **Interface de propostas**
   - [x] Modal para propor permuta
   - [x] Seleção de imóvel próprio para permuta
@@ -94,6 +104,7 @@
   - [x] Validação básica de propostas
 
 ### ⚠️ **PARCIALMENTE IMPLEMENTADO**
+
 - [x] **Estrutura básica**
   - [x] Interface preparada
   - [x] Componentes criados
@@ -101,7 +112,9 @@
   - [ ] **Banco de dados configurado**
 
 ### ❌ **PENDENTE**
+
 - [ ] **Sistema completo de propostas**
+
   - [ ] Criação de propostas no banco
   - [ ] Notificações de novas propostas
   - [ ] Aceitar/Recusar propostas
@@ -119,13 +132,16 @@
 ## 💳 SISTEMA DE PAGAMENTOS/ASSINATURAS
 
 ### ✅ **CONCLUÍDO**
+
 - [x] **Estrutura de planos**
+
   - [x] Tabela de planos no banco
   - [x] Diferentes tipos (proprietário/corretor/admin)
   - [x] Limites de anúncios por plano
   - [x] Recursos específicos por plano
 
 - [x] **Interface de planos**
+
   - [x] Página de seleção de planos
   - [x] Comparação de recursos
   - [x] Botões de contratação
@@ -136,6 +152,7 @@
   - [x] Estrutura de pagamentos
 
 ### ⚠️ **PARCIALMENTE IMPLEMENTADO**
+
 - [x] **Estrutura base**
   - [x] Modelos de dados criados
   - [x] APIs simuladas
@@ -143,7 +160,9 @@
   - [ ] **Processamento de pagamentos ativo**
 
 ### ❌ **PENDENTE**
+
 - [ ] **Integração Asaas completa**
+
   - [ ] Configurar chaves de API reais
   - [ ] Implementar checkout real
   - [ ] Processar webhooks
@@ -162,12 +181,15 @@
 ## 👤 ÁREA DO USUÁRIO/DASHBOARD
 
 ### ✅ **CONCLUÍDO**
+
 - [x] **Layout do dashboard**
+
   - [x] Sidebar responsiva
   - [x] Navegação entre seções
   - [x] Header com informações do usuário
 
 - [x] **Página principal** (`/dashboard`)
+
   - [x] Resumo de estatísticas
   - [x] Cards informativos
   - [x] Links rápidos
@@ -179,7 +201,9 @@
   - [x] Seleção de planos
 
 ### ❌ **PENDENTE**
+
 - [ ] **Estatísticas avançadas**
+
   - [ ] Gráficos de visualizações
   - [ ] Métricas de desempenho
   - [ ] Relatórios detalhados
@@ -195,7 +219,9 @@
 ## 🛠️ PAINEL ADMINISTRATIVO
 
 ### ✅ **CONCLUÍDO**
+
 - [x] **Estrutura base**
+
   - [x] Layout administrativo
   - [x] Menu de navegação
   - [x] Proteção de acesso admin
@@ -208,6 +234,7 @@
   - [x] Configurações do sistema
 
 ### ❌ **PENDENTE**
+
 - [ ] **Funcionalidades administrativas**
   - [ ] CRUD completo de usuários
   - [ ] Moderação de anúncios
@@ -222,12 +249,15 @@
 ## 💬 SISTEMA DE COMUNICAÇÃO
 
 ### ✅ **CONCLUÍDO**
+
 - [x] **Estrutura básica**
-  - [x] Páginas de mensagens criadas
+  - [x] Páginas de mensagens crijadas
   - [x] Interface de notificações
 
 ### ❌ **PENDENTE**
+
 - [ ] **Chat em tempo real**
+
   - [ ] Conversas entre usuários
   - [ ] Histórico de mensagens
   - [ ] Notificações de novas mensagens
@@ -243,7 +273,9 @@
 ## 🗄️ BANCO DE DADOS
 
 ### ✅ **CONCLUÍDO**
+
 - [x] **Tabelas principais**
+
   - [x] `usuarios` - Dados dos usuários
   - [x] `planos` - Planos de assinatura
   - [x] `imoveis` - Anúncios de imóveis
@@ -257,6 +289,7 @@
   - [x] Triggers e funções
 
 ### ❌ **PENDENTE**
+
 - [ ] **Otimizações**
   - [ ] Índices de performance
   - [ ] Procedures armazenadas
@@ -268,13 +301,16 @@
 ## 🎨 FRONTEND/UI
 
 ### ✅ **CONCLUÍDO**
+
 - [x] **Design system**
+
   - [x] Cores e tipografia definidas
   - [x] Componentes reutilizáveis
   - [x] Layout responsivo
   - [x] Icons (React Icons)
 
 - [x] **Páginas principais**
+
   - [x] Homepage
   - [x] Login/Cadastro
   - [x] Dashboard
@@ -292,6 +328,7 @@
   - [x] Upload de imagens
 
 ### ❌ **PENDENTE**
+
 - [ ] **Melhorias de UX**
   - [ ] Loading states mais elaborados
   - [ ] Animações e transições
@@ -304,6 +341,7 @@
 ## 🚀 INFRAESTRUTURA E DEPLOY
 
 ### ✅ **CONCLUÍDO**
+
 - [x] **Configuração base**
   - [x] Next.js configurado
   - [x] Supabase integrado
@@ -311,6 +349,7 @@
   - [x] Git configurado
 
 ### ❌ **PENDENTE**
+
 - [ ] **Deploy e produção**
   - [ ] Deploy em produção (Vercel/Netlify)
   - [ ] Domínio personalizado
@@ -325,18 +364,21 @@
 ## 📊 RESUMO EXECUTIVO
 
 ### 🟢 **SISTEMAS FUNCIONAIS**
+
 1. ✅ **Autenticação** - 90% completo
 2. ✅ **Interface de anúncios** - 85% completo
 3. ✅ **Estrutura do banco** - 90% completo
 4. ✅ **Layout e componentes** - 85% completo
 
 ### 🟡 **SISTEMAS PARCIAIS**
+
 1. ⚠️ **Sistema de permutas** - 40% completo
 2. ⚠️ **Pagamentos** - 60% completo (estrutura pronta)
 3. ⚠️ **Dashboard** - 70% completo
 4. ⚠️ **Admin** - 50% completo
 
 ### 🔴 **SISTEMAS PENDENTES**
+
 1. ❌ **Chat/Mensagens** - 10% completo
 2. ❌ **Notificações** - 20% completo
 3. ❌ **Deploy produção** - 0% completo
@@ -347,18 +389,21 @@
 ## 🎯 PRÓXIMAS PRIORIDADES
 
 ### **ALTA PRIORIDADE** (2-3 semanas)
+
 1. 🔥 **Migrar localStorage para Supabase real**
 2. 🔥 **Implementar APIs de CRUD de imóveis**
 3. 🔥 **Configurar upload real de imagens**
 4. 🔥 **Integrar pagamentos Asaas**
 
 ### **MÉDIA PRIORIDADE** (1 mês)
+
 1. 📊 **Sistema completo de propostas/permutas**
 2. 💬 **Chat entre usuários**
 3. 🔔 **Sistema de notificações**
 4. 🛠️ **Painel admin funcional**
 
 ### **BAIXA PRIORIDADE** (2+ meses)
+
 1. 🎨 **Melhorias de UX/UI**
 2. 📱 **PWA e mobile**
 3. 🚀 **Deploy e otimizações**
@@ -366,4 +411,4 @@
 
 ---
 
-**Status:** O sistema tem uma base sólida implementada, com foco principal necessário na integração real com APIs e banco de dados. 
+**Status:** O sistema tem uma base sólida implementada, com foco principal necessário na integração real com APIs e banco de dados.

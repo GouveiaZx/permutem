@@ -1,30 +1,34 @@
-import React from 'react';
-import type { Metadata } from 'next';
-import './globals.css';
-import { AuthProvider } from './contexts/AuthContext';
-import { SupabaseProvider } from './contexts/SupabaseContext';
-import { Toaster } from 'react-hot-toast';
-import MainContentWrapper from './components/MainContentWrapper';
+import React from "react";
+import type { Metadata } from "next";
+import "./globals.css";
+import { AuthProvider } from "./contexts/AuthContext";
+import { SupabaseProvider } from "./contexts/SupabaseContext";
+import { Toaster } from "react-hot-toast";
+import MainContentWrapper from "./components/MainContentWrapper";
 
 // Define fontes de sistema em vez de importar do Google Fonts
-const fontClass = 'font-sans'; // Usa a fonte sans-serif do sistema
+const fontClass = "font-sans"; // Usa a fonte sans-serif do sistema
 
 // A exportação de metadata ainda funciona em client components
 export const metadata: Metadata = {
-  title: 'Permutem - Plataforma de Permuta de Imóveis',
-  description: 'Encontre opções de permuta para seu imóvel de forma rápida e segura',
+  title: "Permutem - Plataforma de Permuta de Imóveis",
+  description:
+    "Encontre opções de permuta para seu imóvel de forma rápida e segura",
 };
 
 export default function RootLayout({
   children,
 }: {
-  children: React.ReactNode
+  children: React.ReactNode;
 }) {
   return (
     <html lang="pt-BR" suppressHydrationWarning>
       <head>
         {/* Fontes serão carregadas via CDN em vez de Next.js Fonts */}
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap"
+        />
         {/* Script que remove atributos problemáticos adicionados por extensões */}
         <script
           dangerouslySetInnerHTML={{
@@ -57,13 +61,11 @@ export default function RootLayout({
         <SupabaseProvider>
           <AuthProvider>
             {/* Usa o Wrapper para controlar Navbar/Footer */}
-            <MainContentWrapper>
-              {children}
-            </MainContentWrapper>
+            <MainContentWrapper>{children}</MainContentWrapper>
             <Toaster position="top-center" />
           </AuthProvider>
         </SupabaseProvider>
       </body>
     </html>
   );
-} 
+}

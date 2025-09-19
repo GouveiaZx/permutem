@@ -1,18 +1,27 @@
-'use client';
+"use client";
 
-import React, { useState, useEffect } from 'react';
-import Link from 'next/link';
-import { useRouter } from 'next/navigation';
-import { useAuth } from '../contexts/AuthContext';
+import React, { useState, useEffect } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useAuth } from "../contexts/AuthContext";
+
+type UserMetadata = {
+  full_name: string;
+  avatar_url: string;
+  email: string;
+};
 
 export default function DashboardPage() {
   const router = useRouter();
   const { user, isLoading } = useAuth();
 
+  const { full_name, avatar_url, email } =
+    (user?.user_metadata as UserMetadata) ?? {};
+
   // Redirecionar se o usuário não estiver logado
   useEffect(() => {
     if (!isLoading && !user) {
-      router.push('/login');
+      router.push("/login");
     }
   }, [user, isLoading, router]);
 
@@ -30,42 +39,45 @@ export default function DashboardPage() {
 
   return (
     <>
-      <h1 className="text-2xl font-semibold text-gray-800 mb-6">
-        Bem-vindo ao seu Dashboard, Eduardo
+      <h1 className="text-2xl font-semibold text-gray-800 mb-6 pt-16">
+        Bem-vindo ao seu Dashboard, {full_name}
       </h1>
 
       {/* Cards informativos */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
         {/* Card de Imóveis */}
         <div className="bg-white rounded-lg shadow p-6 border border-gray-100">
-          <h2 className="text-lg font-semibold text-gray-800 mb-3">Seus Imóveis</h2>
+          <h2 className="text-lg font-semibold text-gray-800 mb-3">
+            Seus Imóveis
+          </h2>
           <p className="text-gray-600 mb-4">
             Você ainda não possui imóveis cadastrados.
           </p>
-          <Link 
-            href="/anuncios/criar" 
+          <Link
+            href="/anuncios/criar"
             className="text-[#0071ce] hover:underline font-medium inline-block"
           >
             Anuncie seu primeiro imóvel
           </Link>
+          0
         </div>
 
         {/* Card de Propostas */}
         <div className="bg-white rounded-lg shadow p-6 border border-gray-100">
-          <h2 className="text-lg font-semibold text-gray-800 mb-3">Propostas Recebidas</h2>
-          <p className="text-gray-600">
-            Você não tem propostas recebidas.
-          </p>
+          <h2 className="text-lg font-semibold text-gray-800 mb-3">
+            Propostas Recebidas
+          </h2>
+          <p className="text-gray-600">Você não tem propostas recebidas.</p>
         </div>
 
         {/* Card de Favoritos */}
         <div className="bg-white rounded-lg shadow p-6 border border-gray-100">
-          <h2 className="text-lg font-semibold text-gray-800 mb-3">Imóveis Favoritos</h2>
-          <p className="text-gray-600 mb-4">
-            Você não tem imóveis favoritos.
-          </p>
-          <Link 
-            href="/buscar-imoveis" 
+          <h2 className="text-lg font-semibold text-gray-800 mb-3">
+            Imóveis Favoritos
+          </h2>
+          <p className="text-gray-600 mb-4">Você não tem imóveis favoritos.</p>
+          <Link
+            href="/buscar-imoveis"
             className="text-[#0071ce] hover:underline font-medium inline-block"
           >
             Buscar imóveis para permuta
@@ -75,8 +87,10 @@ export default function DashboardPage() {
 
       {/* Como funciona */}
       <div className="bg-white rounded-lg shadow p-6 border border-gray-100 mb-8">
-        <h2 className="text-lg font-semibold text-gray-800 mb-4">Como funciona o Permuti</h2>
-        
+        <h2 className="text-lg font-semibold text-gray-800 mb-4">
+          Como funciona o Permuti
+        </h2>
+
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {/* Passo 1 */}
           <div className="text-center p-3">
@@ -88,7 +102,7 @@ export default function DashboardPage() {
               Cadastre seu imóvel com fotos e detalhes
             </p>
           </div>
-          
+
           {/* Passo 2 */}
           <div className="text-center p-3">
             <div className="bg-blue-50 rounded-full w-12 h-12 flex items-center justify-center mx-auto mb-3">
@@ -99,7 +113,7 @@ export default function DashboardPage() {
               Busque imóveis compatíveis com seu interesse
             </p>
           </div>
-          
+
           {/* Passo 3 */}
           <div className="text-center p-3">
             <div className="bg-blue-50 rounded-full w-12 h-12 flex items-center justify-center mx-auto mb-3">
@@ -114,4 +128,4 @@ export default function DashboardPage() {
       </div>
     </>
   );
-} 
+}

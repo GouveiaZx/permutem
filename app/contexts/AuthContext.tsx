@@ -1,11 +1,10 @@
-'use client';
+"use client";
 
-import React, { createContext, useContext, useEffect, useState } from 'react';
-import { useRouter } from 'next/navigation';
-import { supabase } from '@/app/lib/supabase';
-import type { User, Session } from '@supabase/supabase-js';
-import type { Usuario } from '@/app/lib/types';
-import { toast } from 'react-hot-toast';
+import React, { createContext, useContext, useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { supabase } from "@/app/lib/supabase";
+import type { User, Session } from "@supabase/supabase-js";
+import type { Usuario } from "@/app/lib/types";
 
 interface AuthContextType {
   user: User | null;
@@ -14,20 +13,20 @@ interface AuthContextType {
   loading: boolean;
   isLoading: boolean;
   isPlanoAtivo: boolean;
-  signUp: (email: string, password: string, userData: Partial<Usuario>) => Promise<{
-    error: Error | null;
-    data: any;
-  }>;
-  signIn: (email: string, password: string) => Promise<{
-    error: Error | null;
-    data: any;
-  }>;
-  signInWithProvider: (provider: 'google' | 'facebook' | 'apple') => Promise<void>;
+  signUp: (
+    email: string,
+    password: string,
+    userData: Partial<Usuario>
+  ) => Promise<{ error: Error | null; data: any }>;
+  signIn: (
+    email: string,
+    password: string
+  ) => Promise<{ error: Error | null; data: any }>;
+  signInWithProvider: (
+    provider: "google" | "facebook" | "apple"
+  ) => Promise<void>;
   signOut: () => Promise<void>;
-  resetPassword: (email: string) => Promise<{
-    error: Error | null;
-    data: any;
-  }>;
+  resetPassword: (email: string) => Promise<{ error: Error | null; data: any }>;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -41,56 +40,71 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const router = useRouter();
 
   useEffect(() => {
-    // Verificar se há uma sessão ativa
     const initializeAuth = async () => {
       setLoading(true);
-      
-      // Obter sessão atual
-      const { data: { session } } = await supabase.auth.getSession();
-      
+
+      const {
+        data: { session },
+      } = await supabase.auth.getSession();
+
       if (session) {
         setSession(session);
         setUser(session.user);
-        
-        // Buscar perfil do usuário
+
         if (session.user) {
           const { data, error } = await supabase
-            .from('usuarios')
-            .select('*')
-            .eq('id', session.user.id)
+            .from("usuarios")
+            .select("*")
+            .eq("auth_id", session.user.id)
             .single();
-          
+
           if (data && !error) {
+            console.log("profile ===", data);
+
             setUserProfile(data as Usuario);
           }
         }
       }
-      
+
       setLoading(false);
     };
 
     initializeAuth();
 
-    // Configurar listener para mudanças na autenticação
     const { data: authListener } = supabase.auth.onAuthStateChange(
-      async (event, session) => {
+      async (_, session) => {
         setSession(session);
         setUser(session?.user || null);
-        
+
         if (session?.user) {
           const { data } = await supabase
-            .from('usuarios')
-            .select('*')
-            .eq('id', session.user.id)
+            .from("usuarios")
+            .select("*")
+            .eq("auth_id", session.user.id)
             .single();
-          
+
           if (data) {
             setUserProfile(data as Usuario);
+          } else {
+            // Se não existe, podemos criar o perfil automaticamente com valores padrão
+            const { data: newUser } = await supabase
+              .from("usuarios")
+              .insert({
+                auth_id: session.user.id,
+                email: session.user.email,
+                primeiro_nome: "",
+                ultimo_nome: "",
+                tipo_usuario: "proprietario",
+              })
+              .select()
+              .single();
+
+            setUserProfile(newUser as Usuario);
           }
         } else {
           setUserProfile(null);
         }
-        
+
         setLoading(false);
       }
     );
@@ -100,58 +114,47 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     };
   }, []);
 
-  // Função para cadastro de usuário
-  const signUp = async (email: string, password: string, userData: Partial<Usuario>) => {
+  // Cadastro com email/senha
+  const signUp = async (
+    email: string,
+    password: string,
+    userData: Partial<Usuario>
+  ) => {
     setLoading(true);
-    
-    // Cadastrar no auth do Supabase
+
     const { data, error } = await supabase.auth.signUp({
       email,
       password,
       options: {
-        // Desativar a necessidade de confirmação de e-mail
-        emailRedirectTo: `${window.location.origin}/auth/callback`,
+        // Usa um redirect válido para confirmar email se precisar
+        emailRedirectTo: `${window.location.origin}/dashboard`,
         data: {
-          primeiro_nome: userData.primeiro_nome || '',
-          ultimo_nome: userData.ultimo_nome || '',
-          tipo_usuario: userData.tipo_usuario || 'proprietario',
-        }
-      }
+          primeiro_nome: userData.primeiro_nome || "",
+          ultimo_nome: userData.ultimo_nome || "",
+          tipo_usuario: userData.tipo_usuario || "proprietario",
+        },
+      },
     });
-    
+
     if (!error && data.user) {
-      // Criar perfil do usuário na tabela 'usuarios'
-      const { error: profileError } = await supabase
-        .from('usuarios')
-        .insert({
-          id: data.user.id,
-          email: email,
-          primeiro_nome: userData.primeiro_nome || '',
-          ultimo_nome: userData.ultimo_nome || '',
-          tipo_usuario: userData.tipo_usuario || 'proprietario',
-        });
-        
-      if (profileError) {
-        console.error('Erro ao criar perfil:', profileError);
-      } else {
-        // Após criar o perfil, autenticar automaticamente o usuário
-        // Isso faz com que não seja necessário confirmar o e-mail
-        const { error: signInError } = await supabase.auth.signInWithPassword({
-          email,
-          password
-        });
-        
-        if (signInError) {
-          console.error('Erro ao autenticar após cadastro:', signInError);
-        }
-      }
+      await supabase.from("usuarios").insert({
+        auth_id: data.user.id,
+        email,
+        primeiro_nome: userData.primeiro_nome || "",
+        ultimo_nome: userData.ultimo_nome || "",
+        tipo_usuario: userData.tipo_usuario || "proprietario",
+      });
     }
-    
+
+    console.log("insercao bem sucediida");
+
     setLoading(false);
+    console.log("deu erro no usuarios==", error);
+
     return { data, error };
   };
 
-  // Função para login
+  // Login com email/senha
   const signIn = async (email: string, password: string) => {
     setLoading(true);
     const { data, error } = await supabase.auth.signInWithPassword({
@@ -162,23 +165,29 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     return { data, error };
   };
 
-  // Função para login com provedores sociais
-  const signInWithProvider = async (provider: 'google' | 'facebook' | 'apple') => {
+  // Login com Google/Facebook/Apple
+  const signInWithProvider = async (
+    provider: "google" | "facebook" | "apple"
+  ) => {
+    const redirectUrl = `${window.location.origin}/dashboard`;
+
+    console.log("Redirect URL usada:", redirectUrl);
+
     await supabase.auth.signInWithOAuth({
-      provider: provider,
+      provider,
       options: {
-        redirectTo: `${window.location.origin}/auth/callback`,
+        redirectTo: redirectUrl, // página final
       },
     });
   };
 
-  // Função para logout
+  // Logout
   const signOut = async () => {
     await supabase.auth.signOut();
-    router.push('/');
+    router.push("/");
   };
 
-  // Função para resetar senha
+  // Resetar senha
   const resetPassword = async (email: string) => {
     const { data, error } = await supabase.auth.resetPasswordForEmail(email, {
       redirectTo: `${window.location.origin}/redefinir-senha`,
@@ -206,7 +215,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 export function useAuth() {
   const context = useContext(AuthContext);
   if (context === undefined) {
-    throw new Error('useAuth deve ser usado dentro de um AuthProvider');
+    throw new Error("useAuth deve ser usado dentro de um AuthProvider");
   }
   return context;
-} 
+}

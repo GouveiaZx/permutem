@@ -1,22 +1,29 @@
-'use client';
+"use client";
 
-import React, { useState } from 'react';
-import Link from 'next/link';
-import Image from 'next/image';
-import { useRouter } from 'next/navigation';
-import { FaApple, FaGoogle, FaFacebook, FaEnvelope, FaEye, FaEyeSlash } from 'react-icons/fa';
-import { toast } from 'react-hot-toast';
-import PageHeader from './PageHeader';
-import HydrationFix from './HydrationFix';
-import { useAuth } from '@/app/contexts/AuthContext';
+import React, { useState } from "react";
+import Link from "next/link";
+import Image from "next/image";
+import { useRouter } from "next/navigation";
+import {
+  FaApple,
+  FaGoogle,
+  FaFacebook,
+  FaEnvelope,
+  FaEye,
+  FaEyeSlash,
+} from "react-icons/fa";
+import { toast } from "react-hot-toast";
+import PageHeader from "./PageHeader";
+import HydrationFix from "./HydrationFix";
+import { useAuth } from "@/app/contexts/AuthContext";
 
 const LoginForm = () => {
   const router = useRouter();
   const { signIn, signInWithProvider, loading } = useAuth();
   const [showLoginForm, setShowLoginForm] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [rememberMe, setRememberMe] = useState(false);
 
   const handleEmailLoginClick = () => {
@@ -33,38 +40,42 @@ const LoginForm = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    
+
     if (!email || !password) {
-      toast.error('Por favor, preencha todos os campos');
+      toast.error("Por favor, preencha todos os campos");
       return;
     }
-    
+
     try {
-      console.log('Tentando fazer login com:', email);
+      console.log("Tentando fazer login com:", email);
       const { error } = await signIn(email, password);
-      
+
       if (error) {
-        console.error('Erro de login:', error);
-        if (error.message.includes('Invalid login credentials')) {
-          toast.error('Credenciais inválidas. Verifique seu email e senha.');
-        } else if (error.message.includes('Email not confirmed')) {
-          toast.error('Email não confirmado. Verifique sua caixa de entrada ou spam.');
+        console.error("Erro de login:", error);
+        if (error.message.includes("Invalid login credentials")) {
+          toast.error("Credenciais inválidas. Verifique seu email e senha.");
+        } else if (error.message.includes("Email not confirmed")) {
+          toast.error(
+            "Email não confirmado. Verifique sua caixa de entrada ou spam."
+          );
         } else {
-          toast.error(error.message || 'Erro ao fazer login');
+          toast.error(error.message || "Erro ao fazer login");
         }
         return;
       }
-      
-      console.log('Login bem-sucedido');
-      toast.success('Login realizado com sucesso!');
-      router.push('/dashboard');
+
+      console.log("Login bem-sucedido");
+      toast.success("Login realizado com sucesso!");
+      router.push("/dashboard");
     } catch (err) {
-      console.error('Erro ao fazer login:', err);
-      toast.error('Ocorreu um erro. Tente novamente mais tarde.');
+      console.error("Erro ao fazer login:", err);
+      toast.error("Ocorreu um erro. Tente novamente mais tarde.");
     }
   };
 
-  const handleSocialLogin = async (provider: 'google' | 'facebook' | 'apple') => {
+  const handleSocialLogin = async (
+    provider: "google" | "facebook" | "apple"
+  ) => {
     try {
       await signInWithProvider(provider);
       // Redirecionamento ocorrerá automaticamente pelo Supabase
@@ -83,15 +94,15 @@ const LoginForm = () => {
           <div className="bg-white rounded-xl shadow-lg overflow-hidden border border-gray-100">
             <div className="px-6 py-8 sm:px-10">
               <div className="flex justify-center mb-8">
-                <Image 
-                  src="/images/permutem-logo.png" 
-                  alt="Permutem" 
-                  width={120} 
-                  height={32} 
+                <Image
+                  src="/images/permutem-logo.png"
+                  alt="Permutem"
+                  width={120}
+                  height={32}
                   className="h-8 w-auto"
                 />
               </div>
-              
+
               <h2 className="text-xl font-bold text-center text-gray-800 mb-6">
                 Acesse ou crie sua conta
               </h2>
@@ -99,8 +110,8 @@ const LoginForm = () => {
               {!showLoginForm ? (
                 <>
                   <div className="space-y-3">
-                    <button 
-                      onClick={() => handleSocialLogin('apple')}
+                    <button
+                      onClick={() => handleSocialLogin("apple")}
                       className="w-full flex items-center justify-center py-3 px-4 border border-gray-300 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors"
                       disabled={loading}
                     >
@@ -108,8 +119,8 @@ const LoginForm = () => {
                       <span>Entrar com Apple</span>
                     </button>
 
-                    <button 
-                      onClick={() => handleSocialLogin('google')}
+                    <button
+                      onClick={() => handleSocialLogin("google")}
                       className="w-full flex items-center justify-center py-3 px-4 border border-gray-300 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors"
                       disabled={loading}
                     >
@@ -117,8 +128,8 @@ const LoginForm = () => {
                       <span>Entrar com Google</span>
                     </button>
 
-                    <button 
-                      onClick={() => handleSocialLogin('facebook')}
+                    <button
+                      onClick={() => handleSocialLogin("facebook")}
                       className="w-full flex items-center justify-center py-3 px-4 border border-gray-300 rounded-lg font-medium text-gray-700 hover:bg-gray-50 transition-colors"
                       disabled={loading}
                     >
@@ -126,7 +137,7 @@ const LoginForm = () => {
                       <span>Entrar com Facebook</span>
                     </button>
 
-                    <button 
+                    <button
                       onClick={handleEmailLoginClick}
                       className="w-full flex items-center justify-center py-3 px-4 border border-gray-300 rounded-lg font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 transition-colors"
                       disabled={loading}
@@ -135,11 +146,14 @@ const LoginForm = () => {
                       <span>Entrar com email</span>
                     </button>
                   </div>
-                  
+
                   <div className="mt-6 text-center">
                     <p className="text-sm text-gray-600">
-                      Não possui conta?{' '}
-                      <Link href="/cadastro" className="font-medium text-[#0071ce] hover:text-[#005fad]">
+                      Não possui conta?{" "}
+                      <Link
+                        href="/cadastro"
+                        className="font-medium text-[#0071ce] hover:text-[#005fad]"
+                      >
                         Cadastre-se aqui
                       </Link>
                     </p>
@@ -148,7 +162,10 @@ const LoginForm = () => {
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div>
-                    <label htmlFor="email" className="block text-gray-700 text-sm font-medium mb-1">
+                    <label
+                      htmlFor="email"
+                      className="block text-gray-700 text-sm font-medium mb-1"
+                    >
                       E-mail
                     </label>
                     <input
@@ -163,7 +180,10 @@ const LoginForm = () => {
                   </div>
 
                   <div>
-                    <label htmlFor="password" className="block text-gray-700 text-sm font-medium mb-1">
+                    <label
+                      htmlFor="password"
+                      className="block text-gray-700 text-sm font-medium mb-1"
+                    >
                       Senha
                     </label>
                     <div className="relative">
@@ -196,12 +216,18 @@ const LoginForm = () => {
                         onChange={(e) => setRememberMe(e.target.checked)}
                         className="h-4 w-4 text-[#0071ce] focus:ring-[#0071ce] border-gray-300 rounded"
                       />
-                      <label htmlFor="remember-me" className="ml-2 block text-sm text-gray-700">
+                      <label
+                        htmlFor="remember-me"
+                        className="ml-2 block text-sm text-gray-700"
+                      >
                         Lembrar
                       </label>
                     </div>
                     <div className="text-sm">
-                      <Link href="/recuperar-senha" className="font-medium text-[#0071ce] hover:text-[#005fad]">
+                      <Link
+                        href="/recuperar-senha"
+                        className="font-medium text-[#0071ce] hover:text-[#005fad]"
+                      >
                         Esqueceu a senha?
                       </Link>
                     </div>
@@ -217,13 +243,16 @@ const LoginForm = () => {
 
                   <div className="mt-4 text-center">
                     <p className="text-sm text-gray-600">
-                      Não possui conta?{' '}
-                      <Link href="/cadastro" className="font-medium text-[#0071ce] hover:text-[#005fad]">
+                      Não possui conta?{" "}
+                      <Link
+                        href="/cadastro"
+                        className="font-medium text-[#0071ce] hover:text-[#005fad]"
+                      >
                         Cadastre-se aqui
                       </Link>
                     </p>
                   </div>
-                  
+
                   <div className="flex items-center justify-center mt-4">
                     <button
                       type="button"
@@ -237,14 +266,20 @@ const LoginForm = () => {
               )}
 
               <div className="mt-6 text-xs text-gray-500 text-center">
-                Ao logar, você afirma que leu e concorda com os nossos{' '}
-                <Link href="/termos-de-uso" className="text-[#0071ce] hover:underline">
+                Ao logar, você afirma que leu e concorda com os nossos{" "}
+                <Link
+                  href="/termos-de-uso"
+                  className="text-[#0071ce] hover:underline"
+                >
                   Termos de Uso
-                </Link>{' '}
-                e a{' '}
-                <Link href="/politica-de-privacidade" className="text-[#0071ce] hover:underline">
+                </Link>{" "}
+                e a{" "}
+                <Link
+                  href="/politica-de-privacidade"
+                  className="text-[#0071ce] hover:underline"
+                >
                   Política de Privacidade
-                </Link>{' '}
+                </Link>{" "}
                 do Permutem.
               </div>
             </div>
@@ -255,4 +290,4 @@ const LoginForm = () => {
   );
 };
 
-export default LoginForm; 
+export default LoginForm;
