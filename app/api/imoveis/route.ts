@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
 
-// Configuração do cliente Supabase com a URL e chave corretas
+// Configuração do cliente Supabase com a URL  e chave corretas
 const supabaseUrl =
   process.env.NEXT_PUBLIC_SUPABASE_URL ||
   "https://kuzbcvvteonslmnkvvug.supabase.co";
