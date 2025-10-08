@@ -111,6 +111,7 @@ export const SupabaseProvider = ({
             toast.error("Falha na conexão com o banco de dados");
           } else {
             setPlanos(data || []);
+            console.log("Conexão plano");
             console.log("Conexão bem-sucedida", data);
           }
         });
