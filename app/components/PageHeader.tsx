@@ -16,7 +16,7 @@ import { IoMdSwap } from "react-icons/io";
 import { useAuth } from "../contexts/AuthContext";
 
 const PageHeader = () => {
-  const { user, logout } = useAuth();
+  const { user, signOut } = useAuth();
   const [menuOpen, setMenuOpen] = useState(false);
   const router = useRouter();
   const pathname = usePathname();
@@ -32,7 +32,7 @@ const PageHeader = () => {
 
   const handleLogout = () => {
     setMenuOpen(false);
-    logout();
+    signOut();
   };
 
   return (

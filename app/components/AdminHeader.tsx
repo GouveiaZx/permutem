@@ -1,17 +1,23 @@
-'use client';
+"use client";
 
-import React, { useState, useEffect } from 'react';
-import Link from 'next/link';
-import Image from 'next/image';
-import { usePathname } from 'next/navigation';
-import { useAuth } from '../contexts/AuthContext';
-import { FaSignOutAlt, FaHome, FaUserCog, FaRegBell, FaSearch } from 'react-icons/fa';
+import React, { useState, useEffect } from "react";
+import Link from "next/link";
+import Image from "next/image";
+import { usePathname } from "next/navigation";
+import { useAuth } from "../contexts/AuthContext";
+import {
+  FaSignOutAlt,
+  FaHome,
+  FaUserCog,
+  FaRegBell,
+  FaSearch,
+} from "react-icons/fa";
 
 const AdminHeader = () => {
-  const { user, logout } = useAuth();
+  const { user, signOut } = useAuth();
   const [menuOpen, setMenuOpen] = useState(false);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState("");
   const pathname = usePathname();
 
   // Fechar menu ao mudar de página
@@ -32,7 +38,7 @@ const AdminHeader = () => {
 
   const handleLogout = () => {
     setMenuOpen(false);
-    logout();
+    signOut();
   };
 
   const handleSearch = (e: React.FormEvent) => {
@@ -41,7 +47,7 @@ const AdminHeader = () => {
     // Implementar lógica de pesquisa aqui
   };
 
-  if (!user || user.userType !== 'admin') {
+  if (!user || user.userType !== "admin") {
     return null;
   }
 
@@ -51,11 +57,11 @@ const AdminHeader = () => {
         {/* Logo */}
         <div className="flex items-center">
           <Link href="/admin/dashboard" className="flex items-center">
-            <Image 
-              src="/images/permutem-logo.png" 
-              alt="Permutem" 
-              width={140} 
-              height={45} 
+            <Image
+              src="/images/permutem-logo.png"
+              alt="Permutem"
+              width={140}
+              height={45}
               className="h-10 w-auto"
               priority
             />
@@ -90,7 +96,7 @@ const AdminHeader = () => {
 
           {/* Notificações */}
           <div className="relative">
-            <button 
+            <button
               className="text-gray-600 hover:text-blue-600 relative"
               onClick={toggleNotifications}
             >
@@ -99,7 +105,7 @@ const AdminHeader = () => {
                 3
               </span>
             </button>
-            
+
             {notificationsOpen && (
               <div className="absolute right-0 mt-2 w-80 bg-white rounded-md shadow-lg z-50 overflow-hidden">
                 <div className="p-3 border-b border-gray-200">
@@ -107,20 +113,35 @@ const AdminHeader = () => {
                 </div>
                 <div className="max-h-96 overflow-y-auto">
                   <div className="p-3 border-b border-gray-100 hover:bg-gray-50 cursor-pointer">
-                    <p className="text-sm font-medium text-gray-800">Novo imóvel pendente aprovação</p>
-                    <p className="text-xs text-gray-500 mt-1">Há 10 minutos atrás</p>
+                    <p className="text-sm font-medium text-gray-800">
+                      Novo imóvel pendente aprovação
+                    </p>
+                    <p className="text-xs text-gray-500 mt-1">
+                      Há 10 minutos atrás
+                    </p>
                   </div>
                   <div className="p-3 border-b border-gray-100 hover:bg-gray-50 cursor-pointer">
-                    <p className="text-sm font-medium text-gray-800">Novo usuário cadastrado</p>
-                    <p className="text-xs text-gray-500 mt-1">Há 1 hora atrás</p>
+                    <p className="text-sm font-medium text-gray-800">
+                      Novo usuário cadastrado
+                    </p>
+                    <p className="text-xs text-gray-500 mt-1">
+                      Há 1 hora atrás
+                    </p>
                   </div>
                   <div className="p-3 border-b border-gray-100 hover:bg-gray-50 cursor-pointer">
-                    <p className="text-sm font-medium text-gray-800">Novo pagamento recebido</p>
-                    <p className="text-xs text-gray-500 mt-1">Há 3 horas atrás</p>
+                    <p className="text-sm font-medium text-gray-800">
+                      Novo pagamento recebido
+                    </p>
+                    <p className="text-xs text-gray-500 mt-1">
+                      Há 3 horas atrás
+                    </p>
                   </div>
                 </div>
                 <div className="p-2 text-center border-t border-gray-200">
-                  <Link href="/admin/notificacoes" className="text-xs text-blue-600 font-medium hover:underline">
+                  <Link
+                    href="/admin/notificacoes"
+                    className="text-xs text-blue-600 font-medium hover:underline"
+                  >
                     Ver todas as notificações
                   </Link>
                 </div>
@@ -130,10 +151,7 @@ const AdminHeader = () => {
 
           {/* Perfil de usuário */}
           <div className="relative">
-            <button 
-              className="flex items-center"
-              onClick={toggleMenu}
-            >
+            <button className="flex items-center" onClick={toggleMenu}>
               <div className="h-9 w-9 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center">
                 <FaUserCog />
               </div>
@@ -141,23 +159,31 @@ const AdminHeader = () => {
                 {user.firstName}
               </span>
             </button>
-            
+
             {menuOpen && (
               <div className="absolute right-0 mt-2 w-48 bg-white rounded-md shadow-lg z-50 overflow-hidden">
                 <div className="p-3 border-b border-gray-200">
-                  <p className="font-medium text-gray-800">{user.firstName} {user.lastName}</p>
+                  <p className="font-medium text-gray-800">
+                    {user.firstName} {user.lastName}
+                  </p>
                   <p className="text-xs text-gray-500 mt-1">{user.email}</p>
                 </div>
                 <div className="py-1">
-                  <Link href="/admin/perfil" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                  <Link
+                    href="/admin/perfil"
+                    className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                  >
                     Perfil de administrador
                   </Link>
-                  <Link href="/admin/configuracoes" className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">
+                  <Link
+                    href="/admin/configuracoes"
+                    className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                  >
                     Configurações
                   </Link>
                 </div>
                 <div className="py-1 border-t border-gray-200">
-                  <button 
+                  <button
                     onClick={handleLogout}
                     className="block w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-gray-100"
                   >
@@ -176,4 +202,4 @@ const AdminHeader = () => {
   );
 };
 
-export default AdminHeader; 
+export default AdminHeader;

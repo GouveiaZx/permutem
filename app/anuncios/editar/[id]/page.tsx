@@ -12,8 +12,8 @@ import { createClient } from "@supabase/supabase-js";
 
 // inicializar client (ou importa do seu helper supabase.ts)
 const supabase = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL!,
-  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
+  process.env.NEXT_PUBLIC_SUPABASE_URL! ||"https://kuzbcvvteonslmnkvvug.supabase.co",
+  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY! || "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt1emJjdnZ0ZW9uc2xtbmt2dnVnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTk1MDUyODMsImV4cCI6MjA3NTA4MTI4M30.h1lXVEQME34VD1YsLFiQuvFuEvtWEt9HWgN9pzlDo68"
 );
 
 export default function EditarAnuncioPage() {

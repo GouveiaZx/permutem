@@ -25,7 +25,7 @@ type UserMetadata = {
 
 export default function Sidebar() {
   const pathname = usePathname();
-  const { user, userProfile, logout } = useAuth();
+  const { user, userProfile, signOut } = useAuth();
 
   const { full_name, avatar_url, email } =
     (user?.user_metadata as UserMetadata) ?? {};
@@ -117,7 +117,7 @@ export default function Sidebar() {
         </div>
 
         <button
-          onClick={logout}
+          onClick={signOut}
           className="flex items-center px-4 py-2 text-sm font-medium text-red-600 hover:bg-red-50 rounded-lg w-full"
         >
           <ArrowLeftOnRectangleIcon className="w-5 h-5 mr-3 flex-shrink-0" />

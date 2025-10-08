@@ -36,7 +36,7 @@ export default function UnifiedHeader({
   variant = 'default',
   hideActions = false
 }: UnifiedHeaderProps) {
-  const { user, logout } = useAuth();
+  const { user, signOut } = useAuth();
   const [menuOpen, setMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const router = useRouter();
@@ -103,7 +103,7 @@ export default function UnifiedHeader({
 
   const handleLogout = () => {
     setMenuOpen(false);
-    logout();
+    signOut();
   };
   
   // Logo branco ou colorido dependendo do fundo

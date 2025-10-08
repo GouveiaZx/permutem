@@ -3,9 +3,9 @@ import type * as Types from "./types";
 
 // Configuração fallback para desenvolvimento
 const devConfig = {
-  supabaseUrl: "https://vquprpodfggddfdslgtg.supabase.co",
+  supabaseUrl: "https://kuzbcvvteonslmnkvvug.supabase.co",
   supabaseKey:
-    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZxdXBycG9kZmdnZGRmZHNsZ3RnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTc1NDUyNzYsImV4cCI6MjA3MzEyMTI3Nn0.rkSYp705N01z2BItbunjczIthoz3KiJ45jgAh2kvlfI",
+    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt1emJjdnZ0ZW9uc2xtbmt2dnVnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTk1MDUyODMsImV4cCI6MjA3NTA4MTI4M30.h1lXVEQME34VD1YsLFiQuvFuEvtWEt9HWgN9pzlDo68",
 };
 
 // Variáveis globais
@@ -33,8 +33,8 @@ export const createSupabaseClient = () =>
   createClient<Database>(supabaseUrl, supabaseAnonKey);
 export const createSupabaseAdminClient = () =>
   createClient<Database>(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.SUPABASE_SERVICE_ROLE_KEY!
+    process.env.NEXT_PUBLIC_SUPABASE_URL! || devConfig.supabaseUrl,
+    process.env.SUPABASE_SERVICE_ROLE_KEY! || devConfig.supabaseKey
   );
 
 // Aviso em dev
@@ -95,6 +95,8 @@ export const uploadImage = async (
     const fileName = `${path ? path + "/" : ""}${Date.now()}-${Math.random()
       .toString(36)
       .substring(2, 15)}.${fileExt}`;
+
+    console.log("Upload iniciando para", fileName);
 
     const { data, error } = await supabase.storage
       .from(bucket)

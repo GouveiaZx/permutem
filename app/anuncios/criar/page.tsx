@@ -216,12 +216,13 @@ export default function CriarAnuncioPage() {
         local_permuta: formData.localPermuta,
         fotos: urlsValidas,
         user_id: user?.id,
-        status: "ativo",
+        status: "pendente",
         destaque: false,
         visualizacoes: 0,
         propostas: 0,
         criado_em: new Date().toISOString(),
         atualizado_em: new Date().toISOString(),
+        localizacao: `${formData.cidade}, ${formData.estado}`,
       };
 
       // Inserir no banco Supabase

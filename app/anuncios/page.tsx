@@ -73,15 +73,13 @@ export default function AnunciosPage() {
         .from("imoveis")
         .select("*")
         .eq("user_id", user!.id)
-        .order("criado_em", { ascending: false });
-
-      console.log("foda image12 ==", anunciosData);
+        .order("criado_em", { ascending: false }); 
 
       if (error) throw error;
 
       // Adiciona a URL pública da imagem de cada anúncio
       const anunciosComImagens = anunciosData.map((anuncio: any) => {
-        console.log("image teste ==", anuncio);
+       
 
         if (anuncio.fotos && anuncio.fotos.length > 0) {
           anuncio.imagem = anuncio.fotos[0];

@@ -131,7 +131,7 @@ export const SupabaseProvider = ({
             console.error("Erro de conexão:", error);
             toast.error("Falha na conexão com o banco de dados");
           } else {
-            setPlanos(data || []);
+            setImoveis(data || []);
           }
         });
 

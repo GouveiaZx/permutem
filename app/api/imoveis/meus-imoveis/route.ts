@@ -5,12 +5,13 @@ import { cookies } from "next/headers";
 // Configuração do cliente Supabase com a URL e chave corretas
 const supabaseUrl =
   process.env.NEXT_PUBLIC_SUPABASE_URL ||
-  "https://pclnvditmctgsktdzlta.supabase.co";
+  "https://kuzbcvvteonslmnkvvug.supabase.co";
 const supabaseAnonKey =
   process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
-  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBjbG52ZGl0bWN0Z3NrdGR6bHRhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDc2NzQ0MzAsImV4cCI6MjA2MzI1MDQzMH0.ECUVBH5l7EyZTcKkh6iLiip8C-h_G3PIq9eY7teHArk";
+  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt1emJjdnZ0ZW9uc2xtbmt2dnVnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTk1MDUyODMsImV4cCI6MjA3NTA4MTI4M30.h1lXVEQME34VD1YsLFiQuvFuEvtWEt9HWgN9pzlDo68";
 const supabaseServiceKey =
-  process.env.SUPABASE_SERVICE_ROLE_KEY || supabaseAnonKey;
+  process.env.SUPABASE_SERVICE_ROLE_KEY ||
+  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt1emJjdnZ0ZW9uc2xtbmt2dnVnIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc1OTUwNTI4MywiZXhwIjoyMDc1MDgxMjgzfQ.Y5B6vRGWAN_MVNRf5nILrn-s4uxc9wZs8qvvhdG5IoA";
 
 // Função para obter o cliente Supabase
 const getSupabaseClient = () => {

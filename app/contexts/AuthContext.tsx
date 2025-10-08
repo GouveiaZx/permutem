@@ -51,6 +51,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         setSession(session);
         setUser(session.user);
 
+        console.log("session ===", session.user);
+
         if (session.user) {
           const { data, error } = await supabase
             .from("usuarios")
@@ -60,7 +62,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
           if (data && !error) {
             console.log("profile ===", data);
-
             setUserProfile(data as Usuario);
           }
         }
@@ -84,17 +85,25 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
             .single();
 
           if (data) {
+            console.log("entrou rico");
             setUserProfile(data as Usuario);
           } else {
+            const fullName = session.user.user_metadata.full_name || "";
+            const [primeiro_nome, ...rest] = fullName.split(" ");
+            const ultimo_nome = rest.join(" ");
+            const avatar_url = session.user.user_metadata.avatar_url;
+           
+
             // Se não existe, podemos criar o perfil automaticamente com valores padrão
             const { data: newUser } = await supabase
               .from("usuarios")
               .insert({
                 auth_id: session.user.id,
                 email: session.user.email,
-                primeiro_nome: "",
-                ultimo_nome: "",
+                primeiro_nome,
+                ultimo_nome,
                 tipo_usuario: "proprietario",
+                foto_perfil: avatar_url,
               })
               .select()
               .single();
@@ -146,7 +155,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       });
     }
 
-    console.log("insercao bem sucediida");
+    console.log("insercao bem sucedida");
 
     setLoading(false);
     console.log("deu erro no usuarios==", error);
@@ -184,6 +193,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   // Logout
   const signOut = async () => {
     await supabase.auth.signOut();
+    localStorage.removeItem("userFvoritos")
+    localStorage.removeItem("sb-kuzbcvvteonslmnkvvug-auth-token")
+    localStorage.removeItem("localImageCache")
     router.push("/");
   };
 

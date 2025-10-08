@@ -11,8 +11,8 @@ export async function GET(request: NextRequest) {
     }
 
     // Criar cliente Supabase diretamente
-    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || '';
-    const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || '';
+    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://kuzbcvvteonslmnkvvug.supabase.co';
+    const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt1emJjdnZ0ZW9uc2xtbmt2dnVnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTk1MDUyODMsImV4cCI6MjA3NTA4MTI4M30.h1lXVEQME34VD1YsLFiQuvFuEvtWEt9HWgN9pzlDo68';
     const supabase = createClient(supabaseUrl, supabaseAnonKey);
 
     // Buscar informações da assinatura no Supabase

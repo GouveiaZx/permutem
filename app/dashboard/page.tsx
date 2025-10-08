@@ -5,18 +5,10 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAuth } from "../contexts/AuthContext";
 
-type UserMetadata = {
-  full_name: string;
-  avatar_url: string;
-  email: string;
-};
 
 export default function DashboardPage() {
   const router = useRouter();
-  const { user, isLoading } = useAuth();
-
-  const { full_name, avatar_url, email } =
-    (user?.user_metadata as UserMetadata) ?? {};
+  const { user,userProfile, isLoading } = useAuth();
 
   // Redirecionar se o usuário não estiver logado
   useEffect(() => {
@@ -40,7 +32,7 @@ export default function DashboardPage() {
   return (
     <>
       <h1 className="text-2xl font-semibold text-gray-800 mb-6 pt-16">
-        Bem-vindo ao seu Dashboard, {full_name}
+        Bem-vindo ao seu Dashboard, {userProfile?.primeiro_nome}
       </h1>
 
       {/* Cards informativos */}
@@ -59,7 +51,6 @@ export default function DashboardPage() {
           >
             Anuncie seu primeiro imóvel
           </Link>
-          0
         </div>
 
         {/* Card de Propostas */}

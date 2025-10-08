@@ -29,19 +29,28 @@ const nextConfig = {
       },
       {
         protocol: "https",
-        // hostname: "lvmiyeudjowgtglwmodz.supabase.co",
-        hostname: "vquprpodfggddfdslgtg.supabase.co",
+        hostname: "kuzbcvvteonslmnkvvug.supabase.co",
         port: "",
         pathname: "/storage/v1/object/public/**",
       },
+      {
+        protocol: "https",
+        hostname: "lh3.googleusercontent.com",
+        port: "",
+        pathname: "/**",
+      },
     ],
     domains: [
-      "vquprpodfggddfdslgtg.supabase.co",
+      "images.unsplash.com",
+      "cdn-icons-png.flaticon.com",
+      "randomuser.me",
       "pclnvditmctgsktdzlta.supabase.co",
+      "kuzbcvvteonslmnkvvug.supabase.co",
+      "vquprpodfggddfdslgtg.supabase.co",
       "lvmiyeudjowgtglwmodz.supabase.co",
+      "lh3.googleusercontent.com",
     ],
   },
-  // Ignorar avisos de dependências opcionais
   webpack: (config) => {
     config.ignoreWarnings = [
       { module: /node_modules\/ws\/lib\/validation\.js/ },
@@ -52,3 +61,4 @@ const nextConfig = {
 };
 
 module.exports = nextConfig;
+

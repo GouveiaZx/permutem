@@ -164,7 +164,17 @@ export const Navbar = () => {
               <div className="relative">
                 <button className="flex items-center" onClick={toggleMenu}>
                   <div className="h-9 w-9 bg-gray-200 rounded-full flex items-center justify-center mr-2">
-                    <FaUser className="text-gray-700" />
+                    {userProfile?.foto_perfil ? (
+                      <Image
+                        src={`${userProfile.foto_perfil}`}
+                        alt="avatar"
+                        width={30}
+                        height={30}
+                        className="rounded-full"
+                      />
+                    ) : (
+                      <FaUser className="text-gray-700" />
+                    )}
                   </div>
                   <span
                     className={`text-sm font-medium ${
@@ -180,16 +190,26 @@ export const Navbar = () => {
                     <div className="p-4 border-b border-gray-100">
                       <div className="flex items-center">
                         <div className="h-10 w-10 bg-gray-300 rounded-full flex items-center justify-center mr-3">
-                          <FaUser className="text-gray-700" />
+                            {userProfile?.foto_perfil ? (
+                      <Image
+                        src={`${userProfile.foto_perfil}`}
+                        alt="avatar"
+                        width={96}
+                        height={96}
+                        className="rounded-full"
+                      />
+                    ) : (
+                      <FaUser className="text-gray-700" />
+                    )}
                         </div>
                         <div>
                           <p className="font-medium text-gray-800">
                             {userProfile?.primeiro_nome}{" "}
                             {userProfile?.ultimo_nome}
                           </p>
-                          <p className="text-sm text-gray-500">
+                          {/* <p className="text-sm text-gray-500">
                             {userProfile?.email}
-                          </p>
+                          </p> */}
                         </div>
                       </div>
                     </div>

@@ -9,7 +9,7 @@ import { FaUser, FaListAlt, FaHeart, FaBell, FaComments, FaSignOutAlt } from 're
 import { IoMdSwap } from 'react-icons/io';
 
 const DynamicHeader = () => {
-  const { user, logout } = useAuth();
+  const { user, signOut } = useAuth();
   const [menuOpen, setMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const pathname = usePathname();
@@ -47,7 +47,7 @@ const DynamicHeader = () => {
 
   const handleLogout = () => {
     setMenuOpen(false);
-    logout();
+    signOut();
   };
 
   // Cabeçalho para usuário não autenticado ou páginas públicas
